@@ -42,4 +42,19 @@ const getSingleStudent=async(req,res)=>{
         res.send(error)
     }
 }
-module.exports={createStudent,getStudents,getSingleStudent}
+// Updating single student
+// we need to know which student client want to update that's why id required
+const updateStudent=async(req,res)=>{
+    try {
+        const id=req.params.id 
+        const data=await Student.findByIdAndUpdate(id,req.body)
+        const updatedUser=await Student.findById(id)
+        res.send({
+            "message":"User Updated successfully",
+            updatedUser
+        })
+    } catch (error) {
+        res.send(error)
+    }
+}
+module.exports={createStudent,getStudents,getSingleStudent,updateStudent}

@@ -1,4 +1,4 @@
-const {createStudent,getStudents,getSingleStudent}=require("../controllers/studentController")
+const {createStudent,getStudents,getSingleStudent,updateStudent}=require("../controllers/studentController")
 
 const express=require("express")
 const studentRoutes=express.Router()
@@ -7,6 +7,7 @@ const studentRoutes=express.Router()
 studentRoutes.post("/students",createStudent)
 studentRoutes.get("/students",getStudents)
 studentRoutes.get("/students/:id",getSingleStudent)
+studentRoutes.put("/students/:id",updateStudent)
 // we are connecting post request with 
 // students routes and createStudent function
 module.exports={studentRoutes}
