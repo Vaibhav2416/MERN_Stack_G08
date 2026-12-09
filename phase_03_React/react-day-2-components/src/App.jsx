@@ -5,33 +5,34 @@ import ProductCard from './Components/ProductCard'
 
 const App = () => {
   const products=[
-    {url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEVP4d6mrE_NtK4sOZdxyW6KplWp6I5XVvDAbqU0PWDA&s",title:"Iphone",price:"70000"},
-    {url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEVP4d6mrE_NtK4sOZdxyW6KplWp6I5XVvDAbqU0PWDA&s",title:"Samsung",price:"90000"},
-    {url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEVP4d6mrE_NtK4sOZdxyW6KplWp6I5XVvDAbqU0PWDA&s",title:"Vivo",price:"10000"},
-    {url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEVP4d6mrE_NtK4sOZdxyW6KplWp6I5XVvDAbqU0PWDA&s",title:"Realme",price:"20000"}
+    {imageUrl:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGcKOw2WUc2sWYOqTheeFzztbP2wALbueWsIN2lTn9om-mmh4W7u_EzdlI&s=10",productPrice:"80000",productTitle:"Iphone"},
+    {imageUrl:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGcKOw2WUc2sWYOqTheeFzztbP2wALbueWsIN2lTn9om-mmh4W7u_EzdlI&s=10",productPrice:"90000",productTitle:"Samsung"},
+    {imageUrl:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGcKOw2WUc2sWYOqTheeFzztbP2wALbueWsIN2lTn9om-mmh4W7u_EzdlI&s=10",productPrice:"30000",productTitle:"Oppo"},
+    {imageUrl:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGcKOw2WUc2sWYOqTheeFzztbP2wALbueWsIN2lTn9om-mmh4W7u_EzdlI&s=10",productPrice:"40000",productTitle:"Vivo"}
   ]
 
   return (
     <div style={{
-      height:"100vH",
       display:"flex",
+      height:"100vH",
       flexDirection:"column",
-      justifyContent:"space-between"
+      justifyContent:"space-between",
     }}>
-        <Navbar />
-        <div style={{
-          display:"flex",
-          gap:"20px"
-        }}>
-            {
-              products.map((el)=>{
-                return <ProductCard imageUrl={el.url} productTitle={el.title}
-                    productPrice={el.price}
-                />
-              })
-            }      
-        </div>
-        <Footer />
+      <Navbar />
+      <div style={{
+        display:"flex",
+        justifyContent:"space-between"
+      }}>
+        {
+          products.map((el)=>{
+            return <ProductCard imageUrl={el.imageUrl}
+                                productTitle={el.productTitle}
+                                productPrice={el.productPrice}/>
+          })
+        }
+
+      </div>
+      <Footer />
     </div>
   )
 }

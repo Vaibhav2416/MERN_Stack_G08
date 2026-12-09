@@ -3,13 +3,12 @@ import React from 'react'
 const ProductCard = ({imageUrl,productTitle,productPrice}) => {
   return (
     <div style={{
-        border:"1px solid blue",
-        height:"300px",
-        width:"300px"
+        width:"200px",
+        height:"200px",
+        border:"1px solid red"
     }}>
-        <img width="90px" height="100px" 
-        src={imageUrl} alt="" />
-        <h3>Title:{productTitle} </h3>
+        <img width="90px" height="100px" src={imageUrl} alt="" />
+        <h3>Title: {productTitle} </h3>
         <p>Price: {productPrice}</p>
     </div>
   )
